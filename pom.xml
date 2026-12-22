@@ -5,7 +5,7 @@
   <organization>
     <name>Prive RK</name>
   </organization>
-  
+
   <groupId>kwee</groupId>
   <artifactId>aggregator</artifactId>
   <version>${revision}</version>
@@ -13,31 +13,31 @@
   <name>Aggregator</name>
   <inceptionYear>2026</inceptionYear>
   <url>https://github.com/RSHKwee</url>
-  
+
   <modules>
     <module>library</module>
-	<module>emailsender</module>
+    <module>emailsender</module>
     <module>ing2ofx</module>
     <module>garminSummary</module>
     <module>gnucashcharts</module>
     <module>osmmapper</module>
     <module>getmailconfig</module>
-	
+    <module>templater</module>
     <module>ios_password</module>
     <module>ofxviewer</module>
     <module>reformat</module>
     <module>replaceTool</module>
     <module>thunderbirdrulesort</module>
   </modules>
-  
+
   <properties>
-	<revision>1.2.0.1</revision>
+    <revision>1.2.0.1</revision>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.url>tools</project.url>
-	<project.version>${revision}</project.version>
-	<project.copyright.text>Copyright © 2026 RSH Kwee. Alle rechten voorbehouden.</project.copyright.text>
-	
+    <project.version>${revision}</project.version>
+    <project.copyright.text>Copyright © 2026 RSH Kwee. Alle rechten voorbehouden.</project.copyright.text>
+
     <downloadUrl.jre>https://cdn.azul.com/zulu/bin/zulu25.36.205-ca-jre25.0.4.1-win_x64.zip</downloadUrl.jre>
     <companyName>Prive RK</companyName>
 
@@ -57,58 +57,51 @@
     <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
     <maven-versions-maven-plugin.version>2.22.0</maven-versions-maven-plugin.version>
     <maven-failsafe-plugin.version>3.6.0</maven-failsafe-plugin.version>
-	<maven-jarsigner-plugin.version>3.1.0</maven-jarsigner-plugin.version>
+    <maven-jarsigner-plugin.version>3.1.0</maven-jarsigner-plugin.version>
 
     <org.codehaus.mojo.build-helper-maven-plugin.version>3.0.0</org.codehaus.mojo.build-helper-maven-plugin.version>
-
     <jpackage-maven-plugin.version>1.8.0</jpackage-maven-plugin.version>
- 	<junit.version>4.13.2</junit.version>
-    
-	<assertj.version>3.11.1</assertj.version>
-  	<assertj-core.version>3.17.1</assertj-core.version>
-  	<assertj-swing.version>3.17.1</assertj-swing.version>
-  	<assertj-swing-test.version>3.17.1</assertj-swing-test.version>
+
+    <!-- JUnit: versies via junit-bom (dependencyManagement) -->
+    <org.junit.artifactId.junit-bom.version>6.1.3</org.junit.artifactId.junit-bom.version>
+    <org.junit.platform.junit-platform-launcher.version>6.1.3</org.junit.platform.junit-platform-launcher.version>
+    <junit.version>4.13.2</junit.version>
+
+    <assertj.version>3.11.1</assertj.version>
+    <assertj-core.version>3.27.7</assertj-core.version>
+    <assertj-swing.version>3.17.1</assertj-swing.version>
+    <assertj-swing-test.version>3.17.1</assertj-swing-test.version>
     <assertj-swing-junit-jupiter.version>4.0.0-beta-3</assertj-swing-junit-jupiter.version>
 
-	<junit-vintage-engine.version>6.1.3</junit-vintage-engine.version>
-    <junit-jupiter-engine.version>6.1.3</junit-jupiter-engine.version>
-  
     <launch4j-maven-plugin.version>2.7.0</launch4j-maven-plugin.version>
     <jsign-maven-plugin.version>7.6</jsign-maven-plugin.version>
-	
-	<versions-maven-plugin.version>2.22.0</versions-maven-plugin.version>
+
+    <versions-maven-plugin.version>2.22.0</versions-maven-plugin.version>
     <exec-maven-plugin.version>3.6.4</exec-maven-plugin.version>
     <codehaus-mojo.maven-plugin.version>1.8.0</codehaus-mojo.maven-plugin.version>
 
     <miglayout.swing.version>11.5.1</miglayout.swing.version>
     <miglayout.fx.version>11.5.1</miglayout.fx.version>
-	
-	<!-- 
-	     Is now part of Zulu FX
-    <javafx.version>27</javafx.version>
-    <javafx-graphics.version>27</javafx-graphics.version>
-    <javafx-controls.version>27</javafx-controls.version>
-    -->
-	
+
     <com-webcohesion-ofx4j.version>1.39-SNAPSHOT</com-webcohesion-ofx4j.version>
 
     <slf4j.version>2.0.20</slf4j.version>
     <org.apache.logging.log4j.log4j-to-jul>2.25.2</org.apache.logging.log4j.log4j-to-jul>
     <log4j-slf4j-impl.version>2.26.1</log4j-slf4j-impl.version>
-   
+
     <org-apache-poi-poi.version>5.5.1</org-apache-poi-poi.version>
     <org-apache-poi-ooxml.version>5.5.1</org-apache-poi-ooxml.version>
 
     <org-apache-pdfbox-pdfbox.version>3.0.8</org-apache-pdfbox-pdfbox.version>
     <com-itextpdf-itextpdf.version>5.5.13.6</com-itextpdf-itextpdf.version>
     <org-jsoup-jsoup.version>1.23.2</org-jsoup-jsoup.version>
-	<com.github.librepdf.openpdf.version>1.3.39</com.github.librepdf.openpdf.version>
-	
+    <com.github.librepdf.openpdf.version>1.3.39</com.github.librepdf.openpdf.version>
+
     <org-json-json.version>20260814</org-json-json.version>
     <io-jenetics-jpx.version>4.0.1</io-jenetics-jpx.version>
     <fr-dudie-nominatim-api.version>3.4</fr-dudie-nominatim-api.version>
 
-	<!-- ing2ofx-->
+    <!-- ing2ofx -->
     <com-opencsv.version>5.12.0</com-opencsv.version>
     <commons-io.version>2.22.0</commons-io.version>
     <commons-collections.version>3.2.2</commons-collections.version>
@@ -124,11 +117,11 @@
     <io-jenitics-gpx.version>4.0.1</io-jenitics-gpx.version>
 
     <!-- GNUCashCharts -->
-    <gnucash-api.version>1.1.0-SNAPSHOT</gnucash-api.version> 
+    <gnucash-api.version>1.1.0-SNAPSHOT</gnucash-api.version>
     <ch-qos-logback.version>1.6.5</ch-qos-logback.version>
-	
+
     <!-- eMailSenderPro -->
-    <com.fasterxml.jackson.core.version>2.22.3</com.fasterxml.jackson.core.version> 
+    <com.fasterxml.jackson.core.version>2.22.3</com.fasterxml.jackson.core.version>
     <jakarta-mail.version>2.0.2</jakarta-mail.version>
     <jakarta-activation.version>2.0.1</jakarta-activation.version>
     <com-formdev-flatlaf.version>3.7.2</com-formdev-flatlaf.version>
@@ -136,15 +129,15 @@
     <org.apache.velocity.velocity-engine-core>2.3</org.apache.velocity.velocity-engine-core>
 
     <!-- OSMMapper -->
-	<org-openstreetmap-gui-jmapviewer.version>2.1</org-openstreetmap-gui-jmapviewer.version>
+    <org-openstreetmap-gui-jmapviewer.version>2.1</org-openstreetmap-gui-jmapviewer.version>
     <com.twelvemonkeys.imageio.imageio-jpeg.version>3.15.2</com.twelvemonkeys.imageio.imageio-jpeg.version>
- 
+
     <org-apache-maven-shade-plugin.version>3.6.2</org-apache-maven-shade-plugin.version>
 
     <com.healthmarketscience.jackcess.jackcess.version>5.0.2</com.healthmarketscience.jackcess.jackcess.version>
     <com.healthmarketscience.jackcess.jackcess-encrypt.version>5.0.1</com.healthmarketscience.jackcess.jackcess-encrypt.version>
   </properties>
-  
+
   <repositories>
     <repository>
       <id>central</id>
@@ -161,7 +154,7 @@
       </snapshots>
     </repository>
   </repositories>
-  
+
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -169,60 +162,74 @@
         <artifactId>slf4j-api</artifactId>
         <version>${slf4j.version}</version>
       </dependency>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>${org.junit.artifactId.junit-bom.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
     </dependencies>
   </dependencyManagement>
-  
+
   <dependencies>
-	<!-- Source: https://mvnrepository.com/artifact/com.miglayout/miglayout-swing -->
+    <!-- Source: https://mvnrepository.com/artifact/com.miglayout/miglayout-swing -->
     <dependency>
       <groupId>com.miglayout</groupId>
       <artifactId>miglayout-swing</artifactId>
       <version>${miglayout.swing.version}</version>
       <scope>compile</scope>
     </dependency>
-	
-	<!-- https://mvnrepository.com/artifact/org.openjfx/javafx -> see Zulu FX -->
-    <!--
+
+    <!-- Scope Test, Test dependencies -->
     <dependency>
-      <groupId>org.openjfx</groupId>
-      <artifactId>javafx</artifactId>
-      <version>${javafx.version}</version>
-      <type>pom</type>
-    </dependency>
-    <dependency>
-      <groupId>org.openjfx</groupId>
-      <artifactId>javafx-graphics</artifactId>
-      <version>${javafx-graphics.version}</version>
-      <classifier>win</classifier>
-    </dependency>
-    -->
- 	
-	<!-- Scope Test, Test dependencies -->
-	<dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>${junit.version}</version>
       <scope>test</scope>
     </dependency>
-    <!-- AssertJ Swing -->
-	<!-- AssertJ Swing (miurahr fork) -->
+
+    <!-- JUnit 5/6 aggregatie: api + engine + params; versie via junit-bom -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- AssertJ Swing (miurahr fork) -->
     <dependency>
       <groupId>tokyo.northside</groupId>
       <artifactId>assertj-swing-junit-jupiter</artifactId>
       <version>${assertj-swing-junit-jupiter.version}</version>
       <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter-api</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter-params</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
+
+    <!-- Platform launcher: nodig voor Eclipse om tests te vinden -->
     <dependency>
-      <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter-engine</artifactId>
-      <version>${junit-jupiter-engine.version}</version>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
+      <version>${org.junit.platform.junit-platform-launcher.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
-  
+
   <build>
     <plugins>
-	  <plugin>
+      <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>versions-maven-plugin</artifactId>
         <version>${maven-versions-maven-plugin.version}</version>
@@ -234,7 +241,7 @@
                 <type>regex</type>
                 <version>(.+-SNAPSHOT|.+-M\d)</version>
               </ignoreVersion>
-		      <ignoreVersion>
+              <ignoreVersion>
                 <type>regex</type>
                 <version>.*-M\d*</version>
               </ignoreVersion>
@@ -247,15 +254,16 @@
           </ruleSet>
         </configuration>
       </plugin>
-	
-	  <plugin>
+
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-clean-plugin</artifactId>
         <version>${maven-clean-plugin.version}</version>
         <configuration>
-            <force>true</force>
+          <force>true</force>
         </configuration>
       </plugin>
+
       <!-- Library -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -270,19 +278,21 @@
             <configuration>
               <rules>
                 <requireMavenVersion>
-                  <version>${maven.min.version}</version> <!-- Minimale Maven-versie vereist -->
+                  <version>${maven.min.version}</version>
                 </requireMavenVersion>
               </rules>
-              <fail>false</fail> <!-- Niet Stoppen de build bij niet-naleving -->
+              <fail>false</fail>
             </configuration>
           </execution>
         </executions>
       </plugin>
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>${maven-compiler-plugin.version}</version>
       </plugin>
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-site-plugin</artifactId>
@@ -296,7 +306,7 @@
             </goals>
             <phase>post-integration-test</phase>
           </execution>
-        </executions>    
+        </executions>
       </plugin>
 
       <plugin>
@@ -309,6 +319,7 @@
           <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
         </configuration>
       </plugin>
+
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>flatten-maven-plugin</artifactId>
@@ -335,44 +346,40 @@
         </executions>
       </plugin>
     </plugins>
-    <!--   <directory>f:/temp/local_target/${project.artifactId}</directory>   -->
   </build>
-  
+
   <reporting>
-	<plugins>
-	  <plugin>
-		<groupId>org.apache.maven.plugins</groupId>
-		  <artifactId>maven-surefire-report-plugin</artifactId>
-		  <version>${maven-surefirereport-plugin.version}</version>
-		  <reportSets>
-            <reportSet>
-              <id>aggregated-unit-test-report</id>
-              <configuration>
-                <outputDirectory>${project.reporting.outputDirectory}/test-reports/ut</outputDirectory>
-                <linkXRef>true</linkXRef>
-                <aggregate>true</aggregate>
-                <!-- Cruciaal: vertel de plugin waar de Failsafe XML-rapporten staan -->
-                <reportsDirectories>
-                  <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
-                  <reportsDirectory>${project.build.directory}/failsafe-reports</reportsDirectory>
-                </reportsDirectories>
-              </configuration>
-              <reports>
-                <report>report-only</report>
-              </reports>
-            </reportSet>
-		  </reportSets>
-		</plugin>
-	</plugins>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-report-plugin</artifactId>
+        <version>${maven-surefirereport-plugin.version}</version>
+        <reportSets>
+          <reportSet>
+            <id>aggregated-unit-test-report</id>
+            <configuration>
+              <outputDirectory>${project.reporting.outputDirectory}/test-reports/ut</outputDirectory>
+              <linkXRef>true</linkXRef>
+              <aggregate>true</aggregate>
+              <reportsDirectories>
+                <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                <reportsDirectory>${project.build.directory}/failsafe-reports</reportsDirectory>
+              </reportsDirectories>
+            </configuration>
+            <reports>
+              <report>report-only</report>
+            </reports>
+          </reportSet>
+        </reportSets>
+      </plugin>
+    </plugins>
   </reporting>
-  
+
   <distributionManagement>
-    <!-- Upload to Github v-->
     <repository>
       <id>github</id>
       <name>GitHub Packages</name>
       <url>https://maven.pkg.github.com/RSHKwee/aggregator</url>
     </repository>
-    <!-- Upload to Github ^-->
   </distributionManagement>
 </project>
