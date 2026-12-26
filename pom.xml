@@ -16,6 +16,7 @@
 
   <modules>
     <module>library</module>
+    <module>testutils</module>
     <module>emailsender</module>
     <module>ing2ofx</module>
     <module>garminSummary</module>
@@ -136,7 +137,13 @@
 
     <com.healthmarketscience.jackcess.jackcess.version>5.0.2</com.healthmarketscience.jackcess.jackcess.version>
     <com.healthmarketscience.jackcess.jackcess-encrypt.version>5.0.1</com.healthmarketscience.jackcess.jackcess-encrypt.version>
-  </properties>
+	
+	<!-- templater -->
+	<org.mockito.mockito-core.version>5.19.0</org.mockito.mockito-core.version>
+	<org.mockito.mockito-junit-jupiter.version>5.19.0</org.mockito.mockito-junit-jupiter.version>
+    <org.testfx.testfx-core.version>4.0.18</org.testfx.testfx-core.version>
+	<org.testfx.openjfx-monocle.version>21.0.2</org.testfx.openjfx-monocle.version>
+ </properties>
 
   <repositories>
     <repository>
@@ -173,6 +180,7 @@
   </dependencyManagement>
 
   <dependencies>
+
     <!-- Source: https://mvnrepository.com/artifact/com.miglayout/miglayout-swing -->
     <dependency>
       <groupId>com.miglayout</groupId>
@@ -306,6 +314,14 @@
             </goals>
             <phase>post-integration-test</phase>
           </execution>
+          <execution>
+            <id>generate-site</id>
+            <phase>install</phase>
+            <goals>
+                <goal>site</goal>
+                <goal>stage</goal>
+            </goals>
+          </execution>		  
         </executions>
       </plugin>
 
@@ -381,5 +397,9 @@
       <name>GitHub Packages</name>
       <url>https://maven.pkg.github.com/RSHKwee/aggregator</url>
     </repository>
-  </distributionManagement>
+    <site>
+        <id>local-staging</id>
+        <url>file://${project.basedir}/target/staging</url>
+    </site>
+</distributionManagement>
 </project>
