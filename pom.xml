@@ -333,7 +333,10 @@
           <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
           <testFailureIgnore>true</testFailureIgnore>
           <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
-		  <reuseForks>false</reuseForks>
+		  <!--  <reuseForks>false</reuseForks>  -->
+		  <systemPropertyVariables>
+            <java.awt.headless>false</java.awt.headless>
+          </systemPropertyVariables>
         </configuration>
       </plugin>
 
