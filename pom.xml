@@ -334,12 +334,29 @@
           <testFailureIgnore>true</testFailureIgnore>
           <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
 		  <!--  <reuseForks>false</reuseForks>  -->
+		  <forkCount>0</forkCount>
 		  <systemPropertyVariables>
             <java.awt.headless>false</java.awt.headless>
           </systemPropertyVariables>
+		  <excludes>
+            <exclude>**/*IT.java</exclude>
+            <exclude>**/*ITCase.java</exclude>
+          </excludes>
         </configuration>
       </plugin>
-
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>${maven-failsafe-plugin.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>flatten-maven-plugin</artifactId>
