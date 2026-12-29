@@ -32,7 +32,7 @@
   </modules>
 
   <properties>
-    <revision>1.2.0.1</revision>
+    <revision>1.2.0.2</revision>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.url>tools</project.url>
