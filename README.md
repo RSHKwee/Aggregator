@@ -83,4 +83,14 @@ Some Maven commands (cheatsheet):
 - _mvn com.github.ferstl:depgraph-maven-plugin:aggregate -DcreateImage -Dincludes=kwee_
 - _mvn install -DskipTests_
 - _mvn versions:display-property-updates_
+- _mvn mvn dependency:tree_
+- _mvn com.github.ferstl:depgraph-maven-plugin:aggregate -DgraphFormat=dot_
 
+Scenario	| Commando
+-----------------------------
+Alleen specifieke module bekijken |	mvn dependency:tree -pl module-a
+Specifieke module + de modules waarvan deze afhankelijk is |	mvn dependency:tree -pl module-b -am
+Naar bestand outputen (vermijdt console-overstroming) |	mvn dependency:tree -DoutputFile=tree.txt
+Offline modus (alleen lokale cache gebruiken) |	mvn dependency:tree -o
+
+powershell -ExecutionPolicy Bypass -File .\generate-dependency-page.ps1

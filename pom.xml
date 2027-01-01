@@ -59,6 +59,7 @@
     <maven-versions-maven-plugin.version>2.22.0</maven-versions-maven-plugin.version>
     <maven-failsafe-plugin.version>3.6.0</maven-failsafe-plugin.version>
     <maven-jarsigner-plugin.version>3.1.0</maven-jarsigner-plugin.version>
+	<depgraph-maven-plugin.version>4.0.6</depgraph-maven-plugin.version>
 
     <org.codehaus.mojo.build-helper-maven-plugin.version>3.0.0</org.codehaus.mojo.build-helper-maven-plugin.version>
     <jpackage-maven-plugin.version>1.8.0</jpackage-maven-plugin.version>
@@ -107,6 +108,7 @@
     <commons-io.version>2.22.0</commons-io.version>
     <commons-collections.version>3.2.2</commons-collections.version>
     <commons-collections4.version>4.6.0</commons-collections4.version>
+	<commons-codec.version>1.23.0</commons-codec.version>
     <org-javassist.version>3.33.0-GA</org-javassist.version>
     <com-sun-xml-bind.version>4.0.10</com-sun-xml-bind.version>
     <jakarta-xml-bind.version>4.0.6</jakarta-xml-bind.version>
@@ -135,7 +137,7 @@
 
     <org-apache-maven-shade-plugin.version>3.6.2</org-apache-maven-shade-plugin.version>
 
-    <com.healthmarketscience.jackcess.jackcess.version>5.0.4</com.healthmarketscience.jackcess.jackcess.version>
+    <com.healthmarketscience.jackcess.jackcess.version>5.1.0</com.healthmarketscience.jackcess.jackcess.version>
     <com.healthmarketscience.jackcess.jackcess-encrypt.version>5.0.2</com.healthmarketscience.jackcess.jackcess-encrypt.version>
 	
 	<!-- templater -->
@@ -175,6 +177,26 @@
         <version>${org.junit.artifactId.junit-bom.version}</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+	  <dependency>
+        <groupId>commons-codec</groupId>
+        <artifactId>commons-codec</artifactId>
+        <version>${commons-codec.version}</version>
+      </dependency>	   
+      <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>${commons-io.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-collections4</artifactId>
+        <version>${commons-collections4.version}</version>
+      </dependency> 
+	  <dependency>
+        <groupId>org.assertj</groupId>
+        <artifactId>assertj-core</artifactId>
+        <version>${assertj-core.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -247,16 +269,17 @@
               <!-- Negeer alle SNAPSHOT-versies -->
               <ignoreVersion>
                 <type>regex</type>
-                <version>(.+-SNAPSHOT|.+-M\d)</version>
-              </ignoreVersion>
-              <ignoreVersion>
-                <type>regex</type>
-                <version>.*-M\d*</version>
+                <version>(.+-SNAPSHOT|.*-M\d)</version>
               </ignoreVersion>
               <!-- Negeer alpha- en beta-versies -->
               <ignoreVersion>
                 <type>regex</type>
                 <version>.*[-_\.](alpha|beta|rc|m)[-_\.]?\d*</version>
+              </ignoreVersion>
+              <!-- Negeer datum-achtige versies zoals 20040616 en 20030418.083655 -->
+              <ignoreVersion>
+                <type>regex</type>
+                <version>(19|20)\d{6}(\.\d+)?</version>
               </ignoreVersion>
             </ignoreVersions>
           </ruleSet>
@@ -383,6 +406,54 @@
           </execution>
         </executions>
       </plugin>
+	  
+	  <plugin>
+        <groupId>com.github.ferstl</groupId>
+        <artifactId>depgraph-maven-plugin</artifactId>
+        <version>${depgraph-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>per-module-depgraph</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>graph</goal>
+            </goals>
+            <configuration>
+              <createImage>true</createImage>
+              <imageFormat>jpg</imageFormat>
+              <!-- Cruciaal: voeg artifactId toe aan bestandsnaam om overschrijven te voorkomen -->
+           <!--   <useArtifactIdInFileName>true</useArtifactIdInFileName> -->
+            </configuration>
+          </execution>		  
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>${exec-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>generate-dependency-page</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>powershell.exe</executable>
+              <arguments>
+                <argument>-NoProfile</argument>
+                <argument>-ExecutionPolicy</argument>
+                <argument>Bypass</argument>
+                <argument>-File</argument>
+                <argument>${maven.multiModuleProjectDirectory}/generate-dependency-page.ps1</argument>
+              </arguments>
+              <workingDirectory>${maven.multiModuleProjectDirectory}</workingDirectory>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>	  
+
     </plugins>
   </build>
 
